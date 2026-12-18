@@ -31,7 +31,7 @@ export const products: Product[] = [
     price: 75000,
     description:
       "A single malt Scotch whisky with fresh pear, subtle oak and a smooth finish.",
-    image: "/src/assets/images/Glenfiddich 12.jpg",
+    image: "/images/products/Glenfiddich 12.jpg",
     inStock: true,
   },
   {
@@ -41,7 +41,7 @@ export const products: Product[] = [
     price: 90000,
     description:
       "Fine Champagne cognac with balanced notes of plum, candied orange and warm spice.",
-    image: "/src/assets/images/Rémy Martin V.S.O.P.jpg",
+    image: "/images/products/Rémy Martin V.S.O.P.jpg",
     inStock: true,
   },
   {
@@ -62,7 +62,7 @@ export const products: Product[] = [
     price: 13090,
     description:
       "Spanish Tempranillo red wine with ripe dark-fruit character and hints of vanilla.",
-    image: "/src/assets/images/Nebla Ribera del Duero.webp",
+    image: "/images/products/Nebla Ribera del Duero.webp",
     inStock: true,
   },
   {
@@ -105,7 +105,7 @@ export const products: Product[] = [
     price: 16500,
     description:
       "An approachable Australian Merlot with soft fruit flavours and a smooth finish.",
-    image: "/src/assets/images/Yellow Tail Merlot.avif",
+    image: "/images/products/Yellow Tail Merlot.avif",
     inStock: true,
   },
   {
@@ -201,7 +201,7 @@ export const products: Product[] = [
     price: 78000,
     description:
       "A distinctive spirit drink made from VSOP cognac and finished in bourbon casks.",
-    image: "/src/assets/images/Martell Blue Swift.jpg",
+    image: "/images/products/Martell Blue Swift.jpg",
     inStock: true,
   },
   {
@@ -235,7 +235,7 @@ export const products: Product[] = [
     category: "Beer",
     price: 2500,
     description: "A crisp premium lager with a balanced, refreshing finish.",
-    image: "/src/assets/images/Heineken Original.jpg",
+    image: "/images/products/Heineken Original.jpg",
     size: "330ml",
     inStock: true,
   },
@@ -258,7 +258,7 @@ export const products: Product[] = [
     price: 42000,
     description:
       "A creamy Irish liqueur combining dairy cream with Irish whiskey.",
-    image: "/src/assets/images/Baileys Original Irish Cream.jpg",
+    image: "/images/products/Baileys Original Irish Cream.jpg",
     size: "750ml",
     inStock: true,
   },
@@ -315,7 +315,7 @@ export const products: Product[] = [
     price: 36000,
     description:
       "A light white rum with a clean profile for classic mixed drinks.",
-    image: "/src/assets/images/Bacardi Carta Blanca.jpg",
+    image: "/images/products/Bacardi Carta Blanca.jpg",
     size: "700ml",
     inStock: true,
   },
@@ -337,7 +337,7 @@ export const products: Product[] = [
     category: "Malt Drinks",
     price: 1200,
     description: "A non-alcoholic malt drink with a rich, smooth taste.",
-    image: "/src/assets/images/Maltina Classic.jxl",
+    image: "/images/products/Maltina Classic.jxl",
     size: "330ml",
     inStock: true,
   },
@@ -419,7 +419,7 @@ export const products: Product[] = [
     price: 2800,
     description:
       "A full-bodied stout with roasted malt character and a distinctive bitter finish.",
-    image: "/src/assets/images/Guinness Foreign Extra Stout.jpg",
+    image: "/images/products/Guinness Foreign Extra Stout.jpg",
     size: "330ml",
     inStock: true,
   },
@@ -441,7 +441,7 @@ export const products: Product[] = [
     price: 17000,
     description:
       "A lightly sweet Californian Moscato with fresh fruit character.",
-    image: "/src/assets/images/Barefoot Moscato.webp",
+    image: "/images/products/Barefoot Moscato.webp",
     size: "750ml",
     inStock: true,
   },
@@ -451,7 +451,7 @@ export const products: Product[] = [
     category: "Beer",
     price: 3000,
     description: "A pale Mexican lager with a light, crisp taste.",
-    image: "/src/assets/images/Corona Extra.webp",
+    image: "/images/products/Corona Extra.webp",
     size: "355ml",
     inStock: true,
   },
@@ -485,8 +485,7 @@ export const products: Product[] = [
     category: "Juice",
     price: 2800,
     description: "A fruit juice drink made with real orange juice.",
-    image:
-      "https://afrizonemart.com/_next/image?dpl=dpl_3iiM5iuihpQ2Srxy7brj5VRrFN2d&q=75&url=https%3A%2F%2Fimages.afrizonemart.com%2Fproducts%2Fb8a5e70d2e97616860a876b1.png&w=3840",
+    image: "/public/images/products/Chivita Orange Juice.avif",
     size: "1L",
     inStock: true,
   },

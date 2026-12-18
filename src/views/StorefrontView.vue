@@ -358,7 +358,7 @@ function handleOrderSubmission(details: {
             class="relative -mx-5 h-[300px] overflow-hidden sm:h-[380px] lg:mx-0 lg:h-[460px]"
           >
             <img
-              src="/src/assets/images/home-page.png"
+              src="/images/products/home-page.png"
               alt="A selection of premium drinks"
               class="h-full w-full object-cover object-[58%_center]"
             />
