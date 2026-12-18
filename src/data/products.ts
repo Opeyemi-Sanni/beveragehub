@@ -337,7 +337,7 @@ export const products: Product[] = [
     category: "Malt Drinks",
     price: 1200,
     description: "A non-alcoholic malt drink with a rich, smooth taste.",
-    image: "/images/products/Maltina Classic.jxl",
+    image: "/images/products/Maltina Classic.avif",
     size: "330ml",
     inStock: true,
   },
