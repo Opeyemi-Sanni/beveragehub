@@ -485,7 +485,7 @@ export const products: Product[] = [
     category: "Juice",
     price: 2800,
     description: "A fruit juice drink made with real orange juice.",
-    image: "/public/images/products/Chivita Orange Juice.webp",
+    image: "/images/products/Corona Extra.webp",
     size: "1L",
     inStock: true,
   },
