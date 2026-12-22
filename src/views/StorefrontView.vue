@@ -23,6 +23,7 @@ import {
   ShoppingBag,
   ArrowRight,
   Mail,
+  MapPin,
 } from "lucide-vue-next";
 
 const activeCategory = ref("All");
@@ -128,6 +129,8 @@ const cartOpen = ref(false);
 const checkoutOpen = ref(false);
 
 const whatsappUrl = `https://wa.me/${storeConfig.whatsappNumber}`;
+
+const instagramUrl = "https://www.instagram.com/_thebottlebureau/";
 
 // Navigation functions
 function navigate(path: "/" | "/shop") {
@@ -235,6 +238,11 @@ function handleOrderSubmission(details: {
             class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-black text-[#c58b18]"
           >
             <Wine :size="28" />
+            <img
+              src="/images/beverage-logo.jpeg"
+              alt="BeverageHub logo"
+              class="absolute h-11 w-11"
+            />
           </span>
 
           <span class="leading-none">
@@ -279,6 +287,16 @@ function handleOrderSubmission(details: {
           >
             <MessageCircle :size="19" class="text-green-600" />
             WhatsApp
+          </a>
+
+          <a
+            :href="instagramUrl"
+            target="_blank"
+            rel="noreferrer"
+            class="hidden items-center gap-2 text-sm sm:flex"
+          >
+            <MessageCircle :size="20" class="text-pink-600" />
+            Instagram
           </a>
 
           <button
@@ -350,6 +368,16 @@ function handleOrderSubmission(details: {
               >
                 <MessageCircle :size="20" />
                 Chat on WhatsApp
+              </a>
+
+              <a
+                :href="instagramUrl"
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-center gap-3 rounded-xl border border-neutral-400 bg-white px-7 py-3.5 text-sm font-bold transition hover:border-[#c58b18]"
+              >
+                <MessageCircle :size="20" />
+                Follow on Instagram
               </a>
             </div>
           </div>
@@ -535,47 +563,64 @@ function handleOrderSubmission(details: {
 
       <!-- Your existing contact section goes here -->
 
-      <section id="contact" class="scroll-mt-24 border-t border-neutral-200 bg-[#faf9f6]">
-        <div
-          class="mx-auto flex max-w-[1440px] flex-col justify-between gap-5 px-5 py-8 sm:flex-row sm:items-center lg:px-10"
+<section id="contact" class="scroll-mt-24 border-t border-neutral-200 bg-[#faf9f6]">
+  <div
+    class="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-5 py-8 sm:flex-row sm:items-center lg:px-10"
+  >
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[.2em] text-[#a8730b]">
+        We're here to help
+      </p>
+
+      <h2 class="mt-1 text-xl font-bold">
+        Need help with an order?
+      </h2>
+    </div>
+
+    <div class="flex flex-col gap-4 sm:items-end">
+      <!-- Contact details -->
+      <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold">
+        <a
+          :href="`tel:${storeConfig.phoneInternational}`"
+          class="inline-flex items-center gap-2"
         >
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[.2em] text-[#a8730b]">
-              We're here to help
-            </p>
+          <Phone :size="18" class="text-[#a8730b]" />
+          {{ storeConfig.phoneDisplay }}
+        </a>
 
-            <h2 class="mt-1 text-xl font-bold">Need help with an order?</h2>
-          </div>
+        <a
+          :href="whatsappUrl"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-2"
+        >
+          <MessageCircle :size="18" class="text-green-600" />
+          WhatsApp
+        </a>
 
-          <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold">
-            <a
-              :href="`tel:${storeConfig.phoneInternational}`"
-              class="inline-flex items-center gap-2"
-            >
-              <Phone :size="18" class="text-[#a8730b]" />
-              {{ storeConfig.phoneDisplay }}
-            </a>
+        <a
+          :href="`mailto:${storeConfig.email}`"
+          class="inline-flex items-center gap-2"
+        >
+          <Mail :size="18" class="text-[#a8730b]" />
+          {{ storeConfig.email }}
+        </a>
+      </div>
 
-            <a
-              :href="whatsappUrl"
-              target="_blank"
-              rel="noreferrer"
-              class="inline-flex items-center gap-2"
-            >
-              <MessageCircle :size="18" class="text-green-600" />
-              WhatsApp
-            </a>
-
-            <a
-              :href="`mailto:${storeConfig.email}`"
-              class="inline-flex items-center gap-2"
-            >
-              <Mail :size="18" class="text-[#a8730b]" />
-              {{ storeConfig.email }}
-            </a>
-          </div>
-        </div>
-      </section>
+      <!-- Business address -->
+      <p class="flex items-start gap-2 text-sm leading-6 text-neutral-600 sm:text-right">
+        <MapPin
+          :size="19"
+          class="mt-0.5 shrink-0 text-[#a8730b]"
+        />
+        <span>
+          First Floor, N & A Plaza, Opposite Ojaja Mall,
+          Ogombo Road, Abraham Adesanya, Ajah.
+        </span>
+      </p>
+    </div>
+  </div>
+</section>
     </main>
 
     <!-- Footer -->
