@@ -227,7 +227,7 @@ function handleOrderSubmission(details: {
       class="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur"
     >
       <div
-        class="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 py-4 lg:px-10"
+        class="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10"
       >
         <a
           href="/"
@@ -235,12 +235,12 @@ function handleOrderSubmission(details: {
           class="flex shrink-0 items-center gap-2.5"
         >
           <span
-            class="flex w-32 items-center justify-center"
+            class="flex w-40 items-center justify-center"
           >
             <img
               src="/public/images/the-bottle-bureau-logo.png"
               alt="The Bottle Bureau logo"
-              class="absolute h-18 w-40"
+              class="h-full w-full object-contain"
             />
           </span>
         </a>
