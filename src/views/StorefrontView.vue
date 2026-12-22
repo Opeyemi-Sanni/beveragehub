@@ -235,25 +235,13 @@ function handleOrderSubmission(details: {
           class="flex shrink-0 items-center gap-2.5"
         >
           <span
-            class="flex w-20 items-center justify-center"
+            class="flex w-32 items-center justify-center"
           >
             <img
               src="/public/images/the-bottle-bureau-logo.png"
               alt="The Bottle Bureau logo"
-              class="absolute h-14 w-24"
+              class="absolute h-16 w-32"
             />
-          </span>
-
-          <span class="leading-none">
-            <span class="block text-[10px] font-bold uppercase tracking-[.2em]">
-              Premium drinks
-            </span>
-
-            <span class="font-serif text-[25px] font-bold">
-              The Bottle <span class="text-[#c58b18]">Bureau</span>
-            </span>
-
-            <span class="mt-1 block h-[3px] w-full bg-[#d8a52e]"></span>
           </span>
         </a>
 
