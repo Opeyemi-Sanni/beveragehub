@@ -240,7 +240,7 @@ function handleOrderSubmission(details: {
             <img
               src="/public/images/the-bottle-bureau-logo.png"
               alt="The Bottle Bureau logo"
-              class="absolute h-16 w-32"
+              class="absolute h-18 w-40"
             />
           </span>
         </a>
