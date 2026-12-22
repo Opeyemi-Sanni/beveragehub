@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick } from "vue";
+import emailjs from "@emailjs/browser";
 
 import { products as inventoryProducts } from "../data/products";
 import type { Product, CartItem } from "../types/product";
@@ -111,9 +112,17 @@ function getSavedCart(): CartItem[] {
 
 const cart = ref<CartItem[]>(getSavedCart());
 
-watch(cart, (items) => localStorage.setItem("The Bottle Bureau_cart", JSON.stringify(items)), {
-  deep: true,
-});
+watch(
+  cart,
+  (items) => {
+    if (items.length) {
+      localStorage.setItem("The Bottle Bureau_cart", JSON.stringify(items));
+    } else {
+      localStorage.removeItem("The Bottle Bureau_cart");
+    }
+  },
+  { deep: true }
+);
 
 const cartCount = computed(() =>
   cart.value.reduce((total, item) => total + item.quantity, 0)
@@ -207,16 +216,91 @@ function closeCheckout() {
   checkoutOpen.value = false;
 }
 
-// Order submission event
-function handleOrderSubmission(details: {
+type OrderSubmission = {
   customer: { name: string; phone: string; address: string };
   paymentReference: string;
   receiptFile: File;
   cart: CartItem[];
   total: number;
-}) {
-  // Connect your order saving / backend logic here.
-  console.log("Order details:", details);
+};
+
+function escapeEmailHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[character];
+  });
+}
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.addEventListener(
+      "load",
+      () => {
+        if (typeof reader.result === "string") {
+          resolve(reader.result);
+        } else {
+          reject(new Error("Could not read the payment receipt image."));
+        }
+      },
+      { once: true }
+    );
+    reader.addEventListener(
+      "error",
+      () => reject(reader.error ?? new Error("Could not read the payment receipt image.")),
+      { once: true }
+    );
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleOrderSubmission(details: OrderSubmission): Promise<void> {
+  const emailjsConfig = [
+    storeConfig.emailjsServiceId,
+    storeConfig.emailjsTemplateId,
+    storeConfig.emailjsPublicKey,
+  ];
+
+  if (emailjsConfig.some((value) => value.startsWith("YOUR_EMAILJS_"))) {
+    throw new Error("EmailJS is not configured. Update its IDs and public key in src/config/store.ts.");
+  }
+
+  const receiptAttachment = await readFileAsDataUrl(details.receiptFile);
+
+  await emailjs.send(
+    storeConfig.emailjsServiceId,
+    storeConfig.emailjsTemplateId,
+    {
+      customer_name: escapeEmailHtml(details.customer.name),
+      customer_phone: escapeEmailHtml(details.customer.phone),
+      delivery_address: escapeEmailHtml(details.customer.address),
+      order_items: details.cart
+        .map(
+          (item) =>
+            `${escapeEmailHtml(item.product.name)} (quantity: ${item.quantity})`
+        )
+        .join(", "),
+      order_total: Math.round(details.total).toLocaleString("en-NG"),
+      order_date: new Intl.DateTimeFormat("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date()),
+      receipt_attachment: receiptAttachment,
+      receipt_file_name: escapeEmailHtml(details.receiptFile.name),
+      receipt_content_type: details.receiptFile.type,
+    },
+    { publicKey: storeConfig.emailjsPublicKey }
+  );
+
+  cart.value = [];
 }
 </script>
 
@@ -648,8 +732,8 @@ function handleOrderSubmission(details: {
       :cart="cart"
       :cart-total="cartTotal"
       :store-config="storeConfig"
+      :submit-order="handleOrderSubmission"
       @close="closeCheckout"
-      @submit-order="handleOrderSubmission"
     />
   </div>
 </template>

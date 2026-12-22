@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New order from {{customer_name}}</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f5f3ef;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ef">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:560px; font-family:Arial, Helvetica, sans-serif; color:#222222;">
+
+          <!-- Header -->
+          <tr>
+            <td align="center" bgcolor="#111111" style="padding:20px 24px; font-family:Georgia, 'Times New Roman', serif; font-size:20px; font-weight:bold; letter-spacing:1px; color:#d9a441;">
+              The Bottle Bureau
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:28px 28px 20px; font-size:16px; line-height:1.6;">
+              <p style="margin:0 0 8px; font-size:22px; line-height:1.3; font-weight:bold;">New order: &#8358;{{order_total}}</p>
+              <p style="margin:0;">{{customer_name}} placed an order and uploaded a payment receipt. Check that the transfer has arrived before you release the order.</p>
+            </td>
+          </tr>
+
+          <!-- Order details -->
+          <tr>
+            <td style="padding:0 28px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:2px solid #d9a441; font-size:15px; line-height:1.5;">
+                <tr>
+                  <td width="35%" valign="top"style="padding:11px 0; border-bottom:1px solid #e8e4dc; color:#666666;">Date</td>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc;">{{order_date}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc; color:#666666;">Customer</td>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc;">{{customer_name}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc; color:#666666;">Phone</td>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc;"><a href="tel:{{customer_phone}}" style="color:#8a5a00;">{{customer_phone}}</a></td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc; color:#666666;">Address</td>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc;">{{delivery_address}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc; color:#666666;">Items</td>
+                  <td valign="top" style="padding:11px 0; border-bottom:1px solid #e8e4dc;">{{order_items}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:11px 0; font-weight:bold;">Total</td>
+                  <td valign="top" style="padding:11px 0; font-weight:bold;">&#8358;{{order_total}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Receipt attachment -->
+          <tr>
+            <td style="padding:0 28px 32px;">
+              <p style="margin:0; padding:14px 18px; background-color:#fbf6e9; font-size:14px; line-height:1.5;">
+                The payment receipt is attached to this email ({{receipt_file_name}}).
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

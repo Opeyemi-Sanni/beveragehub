@@ -5,7 +5,10 @@ export const storeConfig = {
   phoneInternational: "+2349126380578",
   whatsappNumber: "2349126380578",
   email: "thebottlebureau@gmail.com",
-  bankName: "YOUR BANK NAME",
-  accountName: "YOUR BUSINESS ACCOUNT NAME",
-  accountNumber: "0123456789",
+  bankName: "Moniepoint",
+  accountName: "Omodunni Sarah Dolapo",
+  accountNumber: "5368016992",
+  emailjsServiceId: "service_ig7sh7g",
+  emailjsTemplateId: "template_l3eymps",
+  emailjsPublicKey: "awb8Un4Nf6bYD1cds",
 };
