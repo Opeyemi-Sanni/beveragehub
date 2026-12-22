@@ -1,6 +1,6 @@
 // Update these values with your real business details before publishing.
 export const storeConfig = {
-  name: "BeverageHub",
+  name: "The Bottle Bureau",
   phoneDisplay: "0912 638 0578",
   phoneInternational: "+2349126380578",
   whatsappNumber: "2349126380578",

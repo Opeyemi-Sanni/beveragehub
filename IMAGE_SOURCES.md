@@ -1,6 +1,6 @@
 # Product image sources
 
-The collection cards now use product-specific bottle/packaging photographs instead of generic beverage lifestyle images. The current demo references the following image sources:
+The collection cards now use product-specific bottle/packaging photographs instead of generic The Bottle Bureau lifestyle images. The current demo references the following image sources:
 
 - Hennessy V.S: https://image.pngaaa.com/283/3066283-middle.png
 - Moët & Chandon Impérial: https://imagevault.skulibrary.com/ColesLiquor/NoPrefix/e2520ee2b408c79be0916bdd062e372f1423c031/images/2400/id/CLG-8229672-1.jpg

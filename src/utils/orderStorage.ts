@@ -1,6 +1,6 @@
 import type { Order } from "../types/order";
 
-const STORAGE_KEY = "beveragehub_orders";
+const STORAGE_KEY = "The Bottle Bureau_orders";
 
 export const orderStorage = {
   // Get all saved orders

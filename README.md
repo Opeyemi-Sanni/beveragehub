@@ -1,4 +1,4 @@
-# BeverageHub storefront
+# The Bottle Bureau storefront
 
 A minimal premium drinks storefront built with Vue 3, TypeScript, Vite and Tailwind CSS.
 
@@ -16,7 +16,7 @@ npm run dev
 - `src/config/store.ts` — business name, phone, WhatsApp, email and bank details
 - `src/types/product.ts` — product and cart TypeScript types
 - `src/utils/formatPrice.ts` — Nigerian naira formatting
-- `public/images/beverage-hero.png` — homepage hero image
+- `public/images/The Bottle Bureau-hero.png` — homepage hero image
 
 ## Pages and cart behavior
 

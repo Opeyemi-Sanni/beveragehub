@@ -102,7 +102,7 @@ const visibleProducts = computed(() =>
 // Cart persistence
 function getSavedCart(): CartItem[] {
   try {
-    const savedCart = localStorage.getItem("beveragehub_cart");
+    const savedCart = localStorage.getItem("The Bottle Bureau_cart");
     return savedCart ? (JSON.parse(savedCart) as CartItem[]) : [];
   } catch {
     return [];
@@ -111,7 +111,7 @@ function getSavedCart(): CartItem[] {
 
 const cart = ref<CartItem[]>(getSavedCart());
 
-watch(cart, (items) => localStorage.setItem("beveragehub_cart", JSON.stringify(items)), {
+watch(cart, (items) => localStorage.setItem("The Bottle Bureau_cart", JSON.stringify(items)), {
   deep: true,
 });
 
@@ -235,13 +235,12 @@ function handleOrderSubmission(details: {
           class="flex shrink-0 items-center gap-2.5"
         >
           <span
-            class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-black text-[#c58b18]"
+            class="flex w-20 items-center justify-center"
           >
-            <Wine :size="28" />
             <img
-              src="/images/beverage-logo.jpeg"
-              alt="BeverageHub logo"
-              class="absolute h-11 w-11"
+              src="/public/images/the-bottle-bureau-logo.png"
+              alt="The Bottle Bureau logo"
+              class="absolute h-14 w-24"
             />
           </span>
 
@@ -251,7 +250,7 @@ function handleOrderSubmission(details: {
             </span>
 
             <span class="font-serif text-[25px] font-bold">
-              Beverage<span class="text-[#c58b18]">Hub</span>
+              The Bottle <span class="text-[#c58b18]">Bureau</span>
             </span>
 
             <span class="mt-1 block h-[3px] w-full bg-[#d8a52e]"></span>
